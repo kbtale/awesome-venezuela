@@ -1,0 +1,5 @@
+node_modules/
+site/node_modules/
+site/build/
+site/.svelte-kit/
+.DS_Store
