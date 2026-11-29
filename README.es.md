@@ -14,7 +14,7 @@
 </p>
 
 <p align="center">
-  <a href="https://kbtale.github.io/awesome-venezuela/?lang=es">
+  <a href="https://awesome-venezuela.carlosblog.com/?lang=es">
     <img src="https://img.shields.io/badge/Vitrina-Interactiva-0F47AF?style=for-the-badge" alt="Vitrina Interactiva">
   </a>
   <a href="README.md">

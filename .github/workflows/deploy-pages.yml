@@ -33,8 +33,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - run: pnpm --dir site install --frozen-lockfile
       - run: pnpm --dir site build
-        env:
-          BASE_PATH: /awesome-venezuela
+      - run: echo "awesome-venezuela.carlosblog.com" > site/build/CNAME
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site/build
