@@ -1,5 +1,5 @@
-﻿{
-  "generatedAt": "2026-11-29T20:10:13.396Z",
+{
+  "generatedAt": "2026-11-29T22:20:39.111Z",
   "categories": [
     {
       "id": "systems-runtimes",
@@ -240,7 +240,7 @@
       ],
       "description": {
         "en": "Manage FreeBSD jails as easily as modern containers with this orchestration framework. It automates complex networking and deployment tasks through a modular setup that doesn't mess with your host's core configuration.",
-        "es": "Framework para manejar jails de FreeBSD como los containers modernos. Sirve para automatiza tareas complejas de networking y deployment a través de un setup modular que no interfiere con la configuración central del host."
+        "es": "Framework para manejar jails de FreeBSD como los containers modernos. Sirve para automatizar tareas complejas de networking y deployment a través de un setup modular que no interfiere con la configuración central del host."
       }
     },
     {
