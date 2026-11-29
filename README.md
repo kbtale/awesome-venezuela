@@ -14,6 +14,9 @@
 </p>
 
 <p align="center">
+  <a href="https://kbtale.github.io/awesome-venezuela/">
+    <img src="https://img.shields.io/badge/Interactive-Showcase-0F47AF?style=for-the-badge" alt="Interactive Showcase">
+  </a>
   <a href="README.es.md">
     <img src="https://img.shields.io/badge/Leer%20en-Español-eedd00?style=for-the-badge&logo=google-translate&logoColor=black" alt="Leer en Español">
   </a>
