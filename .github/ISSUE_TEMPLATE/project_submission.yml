@@ -38,14 +38,15 @@ body:
     attributes:
       label: Target Category / Categoría de Destino
       options:
-        - "Artificial Intelligence & Data Science / Inteligencia Artificial y Ciencia de Datos"
-        - "Backend & Web Frameworks / Backend y Frameworks Web"
-        - "CLI Tools & Utilities / Herramientas de Consola y Utilidades"
-        - "DevOps, Cloud & Infrastructure / DevOps, Cloud e Infraestructura"
-        - "Frontend, Mobile & UI / Frontend, Móvil e Interfaces"
-        - "Libraries & Packages / Librerías y Paquetes"
-        - "Security & Networking / Seguridad y Redes"
-        - "Other / Otra categoría (especificar abajo)"
+        - "Systems & Runtimes / Sistemas y Runtimes"
+        - "P2P & Finance / P2P y Finanzas"
+        - "DevOps & Tools / DevOps y Tools"
+        - "Web & Libraries / Web y Librerías"
+        - "Mobile Apps / Aplicaciones Móviles"
+        - "OSINT & Social / OSINT y Social"
+        - "Suggested Repositories & Resources / Repositorios y Recursos Sugeridos"
+        - "Content Creators / Creadores de Contenido"
+        - "Legacy & Inactive Projects / Proyectos Legacy e Inactivos"
     validations:
       required: true
 
