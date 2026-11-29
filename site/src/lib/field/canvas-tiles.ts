@@ -162,6 +162,40 @@ function drawKineticMotif(
   ctx.restore();
 }
 
+function drawFlagCanvas(
+  ctx: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  w: number,
+  h: number
+): void {
+  const band = h / 3;
+  ctx.save();
+  ctx.beginPath();
+  ctx.roundRect(x, y, w, h, 4);
+  ctx.clip();
+  ctx.fillStyle = PALETTE.gold;
+  ctx.fillRect(x, y, w, band);
+  ctx.fillStyle = PALETTE.blue;
+  ctx.fillRect(x, y + band, w, band);
+  ctx.fillStyle = PALETTE.red;
+  ctx.fillRect(x, y + band * 2, w, band);
+
+  ctx.fillStyle = PALETTE.ivory;
+  const cx = x + w / 2;
+  const cy = y + band * 1.9;
+  const radius = w * 0.24;
+  for (let i = 0; i < 8; i += 1) {
+    const theta = Math.PI + ((i + 0.5) / 8) * Math.PI;
+    const sx = cx + Math.cos(theta) * radius;
+    const sy = cy + Math.sin(theta) * radius * 0.58;
+    ctx.beginPath();
+    ctx.arc(sx, sy, 1.4, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.restore();
+}
+
 function paintHero(
   ctx: CanvasRenderingContext2D,
   w: number,
@@ -176,7 +210,6 @@ function paintHero(
   ctx.fillStyle = PALETTE.obsidian;
   ctx.font = '700 15px "Space Mono", monospace';
   drawLeft(ctx, copy.hero.kicker.toUpperCase(), PAD, PAD + 14);
-  drawRight(ctx, copy.hero.coords, w - PAD, PAD + 14);
 
   const emblemSize = 96;
   const emblemX = PAD + emblemSize / 2;
@@ -187,26 +220,19 @@ function paintHero(
   const wordSize = fitFont(
     ctx,
     'awesome venezuela',
-    w - PAD * 2 - emblemSize - 92,
+    w - PAD * 2 - emblemSize - 104,
     56,
     (px) => `700 ${px}px "Space Grotesk", sans-serif`
   );
   ctx.font = `700 ${wordSize}px "Space Grotesk", sans-serif`;
   drawLeft(ctx, 'awesome venezuela', PAD + emblemSize + 24, emblemY + wordSize * 0.32);
 
-  const badgeX = w - PAD - 46;
-  const badgeY = emblemY - 16;
-  ctx.strokeStyle = PALETTE.obsidian;
-  ctx.lineWidth = 1.5;
-  ctx.strokeRect(badgeX, badgeY, 44, 30);
-  ctx.font = '700 14px "Space Mono", monospace';
-  ctx.fillStyle = PALETTE.obsidian;
-  drawLeft(ctx, 'VE', badgeX + 12, badgeY + 20);
+  drawFlagCanvas(ctx, w - PAD - 52, emblemY - 17, 52, 34);
 
   const line1Size = fitFont(
     ctx,
     copy.hero.line1,
-    w - PAD * 2 - 220,
+    w - PAD * 2,
     40,
     (px) => `500 ${px}px "Space Grotesk", sans-serif`
   );
@@ -217,17 +243,13 @@ function paintHero(
   const line2Size = fitFont(
     ctx,
     copy.hero.line2,
-    w - PAD * 2 - 220,
+    w - PAD * 2,
     46,
     (px) => `italic 400 ${px}px "Fraunces", serif`
   );
   ctx.fillStyle = PALETTE.blue;
   ctx.font = `italic 400 ${line2Size}px "Fraunces", serif`;
   drawLeft(ctx, copy.hero.line2, PAD, h - PAD - 22);
-
-  ctx.fillStyle = PALETTE.mutedLight;
-  ctx.font = '400 14px "Space Mono", monospace';
-  drawRight(ctx, copy.hero.gesture.toUpperCase(), w - PAD, h - PAD - 22);
 
   const barY = h - PAD + 4;
   ctx.fillStyle = PALETTE.gold;
@@ -712,7 +734,7 @@ function paintFiller(
     ctx.fillRect(0, 0, tile.w, tile.h);
     ctx.fillStyle = PALETTE.gold;
     ctx.font = '700 13px "Space Mono", monospace';
-    drawLeft(ctx, '10.5° N 66.9° W', PAD, PAD + 14);
+    drawLeft(ctx, 'VENEZUELA · OSS', PAD, PAD + 14);
     ctx.fillStyle = PALETTE.ivory;
     const size = fitFont(
       ctx,

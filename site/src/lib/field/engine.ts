@@ -6,14 +6,13 @@ import { FIELD_CONFIG, packWorld, type PackedWorld, type WorldTile } from './pac
 import { FRAGMENT_SHADER, VERTEX_SHADER } from './shaders';
 
 export interface TelemetrySnapshot {
-  x: number;
-  y: number;
   speed: number;
   aimLabel: string | null;
   hoverLabel: string | null;
   hoverAction: string | null;
   cursorX: number;
   cursorY: number;
+  usingKeyboard: boolean;
   projectIndex: number;
 }
 
@@ -165,9 +164,12 @@ export function createSpatialEngine(
   let lastHeading = 0;
   let cursorX = viewportW / 2;
   let cursorY = viewportH / 2;
+  let usingKeyboard = false;
   let pointerDown = false;
   let pointerMoved = false;
   let activePointerId = -1;
+  let downClientX = 0;
+  let downClientY = 0;
   let lastPointerX = 0;
   let lastPointerY = 0;
   const pointerSamples: PointerSample[] = [];
@@ -291,7 +293,10 @@ export function createSpatialEngine(
     cancelFlight();
     pointerDown = true;
     pointerMoved = false;
+    usingKeyboard = false;
     activePointerId = event.pointerId;
+    downClientX = event.clientX;
+    downClientY = event.clientY;
     lastPointerX = event.clientX;
     lastPointerY = event.clientY;
     cursorX = event.clientX;
@@ -301,17 +306,18 @@ export function createSpatialEngine(
     cam.vx = 0;
     cam.vy = 0;
     lastInputAt = performance.now() / 1000;
-    renderer.domElement.setPointerCapture(event.pointerId);
   };
 
   const onPointerMove = (event: PointerEvent) => {
     cursorX = event.clientX;
     cursorY = event.clientY;
+    usingKeyboard = false;
 
     if (pointerDown && event.pointerId === activePointerId) {
+      const totalDist = Math.hypot(event.clientX - downClientX, event.clientY - downClientY);
+      if (totalDist > 8) pointerMoved = true;
       const dx = event.clientX - lastPointerX;
       const dy = event.clientY - lastPointerY;
-      if (Math.hypot(dx, dy) > 4) pointerMoved = true;
       const dynamicZoom = baseZoom * (1 - Math.min(0.1, smoothSpeed * FIELD_CONFIG.speedZoom));
       cam.x -= dx / dynamicZoom;
       cam.y -= dy / dynamicZoom;
@@ -341,17 +347,15 @@ export function createSpatialEngine(
   const onPointerUp = (event: PointerEvent) => {
     if (!pointerDown || event.pointerId !== activePointerId) return;
     pointerDown = false;
-    try {
-      renderer.domElement.releasePointerCapture(event.pointerId);
-    } catch {
-      activePointerId = -1;
-    }
+    activePointerId = -1;
 
     if (!pointerMoved) {
       const { wx, wy } = screenToWorld(event.clientX, event.clientY);
       const hit = hitTestWorld(wx, wy);
       if (hit) {
-        callbacks.onSelectTile(hit);
+        window.setTimeout(() => {
+          callbacks.onSelectTile(hit);
+        }, 0);
       }
       return;
     }
@@ -385,6 +389,7 @@ export function createSpatialEngine(
       event.key === 'ArrowRight'
     ) {
       cancelFlight();
+      usingKeyboard = true;
       pressedKeys.add(event.key);
       lastInputAt = performance.now() / 1000;
     }
@@ -519,19 +524,18 @@ export function createSpatialEngine(
 
     renderer.render(scene, camera);
 
-    if (now - lastTelemetryTime > 0.05) {
+    if (now - lastTelemetryTime > 0.016) {
       lastTelemetryTime = now;
       const hoveredTile = hoveredTileId ? runtimes.get(hoveredTileId)?.tile : undefined;
       const aimedTile = aimedTileId ? runtimes.get(aimedTileId)?.tile : undefined;
       callbacks.onTelemetry({
-        x: Math.round(cam.x),
-        y: Math.round(cam.y),
         speed: smoothSpeed,
         aimLabel: aimedTile ? tileDisplayName(aimedTile, locale) : null,
         hoverLabel: hoveredTile ? tileDisplayName(hoveredTile, locale) : null,
-        hoverAction: hoveredTile ? (locale === 'es' ? 'VER' : 'INSPECT') : null,
+        hoverAction: hoveredTile ? (locale === 'es' ? 'ABRIR' : 'OPEN') : null,
         cursorX,
         cursorY,
+        usingKeyboard,
         projectIndex: currentProjectIndex
       });
     }

@@ -38,7 +38,19 @@
   </svg>
   <span class="brand__wordmark" data-part="word">
     <span class="brand__text">awesome venezuela</span>
-    <span class="brand__badge" data-part="badge">VE</span>
+    <svg class="brand__flag" viewBox="0 0 36 24" width="24" height="16" aria-hidden="true">
+      <rect width="36" height="8" y="0" fill="#F4C430" />
+      <rect width="36" height="8" y="8" fill="#0F47AF" />
+      <rect width="36" height="8" y="16" fill="#BE122A" />
+      <circle cx="11.5" cy="14" r="0.8" fill="#EFECE4" />
+      <circle cx="13.2" cy="12.2" r="0.8" fill="#EFECE4" />
+      <circle cx="15.3" cy="11.1" r="0.8" fill="#EFECE4" />
+      <circle cx="17.6" cy="10.7" r="0.8" fill="#EFECE4" />
+      <circle cx="19.9" cy="11.1" r="0.8" fill="#EFECE4" />
+      <circle cx="22.0" cy="12.2" r="0.8" fill="#EFECE4" />
+      <circle cx="23.7" cy="14" r="0.8" fill="#EFECE4" />
+      <circle cx="18" cy="13.2" r="0.7" fill="#EFECE4" />
+    </svg>
   </span>
 </span>
 
@@ -69,15 +81,11 @@
     line-height: 1;
   }
 
-  .brand__badge {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    padding: 2px 5px;
-    border: 1px solid rgb(239 236 228 / 0.35);
+  .brand__flag {
+    display: block;
     border-radius: 3px;
-    line-height: 1;
+    flex-shrink: 0;
+    box-shadow: 0 0 0 1px rgb(239 236 228 / 0.18);
   }
 
   @media (max-width: 640px) {

@@ -26,14 +26,13 @@
   let searchOpen = $state(false);
   let searchFilter = $state('all');
   let telemetry = $state<TelemetrySnapshot>({
-    x: 0,
-    y: 0,
     speed: 0,
     aimLabel: null,
     hoverLabel: null,
     hoverAction: null,
-    cursorX: 0,
-    cursorY: 0,
+    cursorX: -100,
+    cursorY: -100,
+    usingKeyboard: false,
     projectIndex: 0
   });
 
@@ -41,7 +40,7 @@
 
   function detectInitialLocale(): Locale {
     const params = new URLSearchParams(window.location.search);
-    const paramLang = params.get('lang');
+    const paramLang = params.get('lang')?.toLowerCase();
     if (paramLang === 'es' || paramLang === 'en') return paramLang;
     try {
       const stored = localStorage.getItem(LANG_STORAGE_KEY);
@@ -49,7 +48,8 @@
     } catch {
       return 'en';
     }
-    return navigator.language.toLowerCase().startsWith('es') ? 'es' : 'en';
+    const preferred = navigator.languages?.[0] ?? navigator.language ?? 'en';
+    return preferred.toLowerCase().startsWith('es') ? 'es' : 'en';
   }
 
   function handleSelectTile(tile: WorldTile) {

@@ -28,22 +28,12 @@
   const copy = $derived(COPY[locale]);
   let copied = $state(false);
   let copyTimer: number | undefined;
-  let openedAt = 0;
 
   $effect(() => {
     if (selection) {
-      openedAt = performance.now();
       copied = false;
     }
   });
-
-  function handleOpenChange(open: boolean, details: { reason: string; cancel: () => void }) {
-    if (!open && details.reason === 'outside-press' && performance.now() - openedAt < 450) {
-      details.cancel();
-      return;
-    }
-    if (!open) onClose();
-  }
 
   async function copyText(value: string) {
     try {
@@ -68,7 +58,15 @@
   }
 </script>
 
-<Dialog open={selection !== null} onOpenChange={handleOpenChange} modal>
+<Dialog
+  bind:open={
+    () => selection !== null,
+    (next) => {
+      if (!next) onClose();
+    }
+  }
+  modal
+>
   <DialogBackdrop class="sheet-backdrop" />
   <DialogContent class={`sheet ${selection?.kind === 'contribute' ? 'sheet--wide' : ''}`}>
     {#if selection}

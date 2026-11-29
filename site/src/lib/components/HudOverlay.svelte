@@ -47,11 +47,6 @@
     }).format(new Date());
   }
 
-  function formatCoord(value: number): string {
-    const sign = value >= 0 ? '+' : '-';
-    return `${sign}${String(Math.min(9999, Math.abs(value))).padStart(4, '0')}`;
-  }
-
   onMount(() => {
     const updateCoarse = () => {
       isCoarse = window.matchMedia('(pointer: coarse)').matches || window.innerWidth <= 640;
@@ -110,33 +105,43 @@
     </button>
     <button
       type="button"
-      class="pill pill--mono"
+      class="pill pill--lang"
       aria-label={locale === 'en' ? 'Switch to Spanish' : 'Cambiar a inglés'}
       onclick={onToggleLocale}
     >
-      {locale.toUpperCase()}
+      <span class:lang--active={locale === 'en'}>EN</span>
+      <span class="lang--sep">/</span>
+      <span class:lang--active={locale === 'es'}>ES</span>
     </button>
   </nav>
 </header>
 
-<div class="cross" aria-hidden="true"></div>
-
-{#if telemetry.aimLabel && !isCoarse}
-  <div class="aim" aria-live="polite">
-    <b class="aim__key">↵</b>
-    <span>{copy.hud.aimPrefix} {telemetry.aimLabel.toUpperCase()}</span>
-  </div>
-{/if}
-
-{#if telemetry.hoverLabel && !isCoarse}
-  <div
-    class="cursor-label"
-    style={`transform: translate3d(${telemetry.cursorX + 16}px, ${telemetry.cursorY + 16}px, 0)`}
-    aria-hidden="true"
-  >
-    <span>{telemetry.hoverLabel}</span>
-    <span class="cursor-label__action">· {telemetry.hoverAction} ↗</span>
-  </div>
+{#if !isCoarse}
+  {#if telemetry.usingKeyboard}
+    <div class="cross cross--center" aria-hidden="true"></div>
+    {#if telemetry.aimLabel}
+      <div class="aim aim--center" aria-live="polite">
+        <b class="aim__key">↵</b>
+        <span>{copy.hud.aimPrefix} {telemetry.aimLabel.toUpperCase()}</span>
+      </div>
+    {/if}
+  {:else}
+    <div
+      class="cross"
+      style={`transform: translate3d(${telemetry.cursorX - 7}px, ${telemetry.cursorY - 7}px, 0)`}
+      aria-hidden="true"
+    ></div>
+    {#if telemetry.hoverLabel}
+      <div
+        class="aim"
+        style={`transform: translate3d(${telemetry.cursorX + 16}px, ${telemetry.cursorY + 14}px, 0)`}
+        aria-hidden="true"
+      >
+        <span class="aim__key">{telemetry.hoverAction}</span>
+        <span>{telemetry.hoverLabel.toUpperCase()}</span>
+      </div>
+    {/if}
+  {/if}
 {/if}
 
 <footer class="hud hud--bottom">
@@ -151,9 +156,6 @@
 
   <div class="telemetry">
     <span>{copy.hud.clockLabel} {vetTime}</span>
-    <span class="telemetry__coords">
-      · X {formatCoord(telemetry.x)} Y {formatCoord(telemetry.y)}
-    </span>
   </div>
 </footer>
 
@@ -240,10 +242,28 @@
   }
 
   .pill__mono,
-  .pill--mono {
+  .pill--lang {
     font-family: var(--font-mono);
     font-size: 12px;
     font-variant-numeric: tabular-nums;
+  }
+
+  .pill--lang {
+    gap: 4px;
+    color: var(--muted-dark);
+  }
+
+  .lang--active {
+    color: var(--vzla-gold);
+    font-weight: 700;
+  }
+
+  .pill--lang:hover .lang--active {
+    color: var(--bg-obsidian);
+  }
+
+  .lang--sep {
+    opacity: 0.45;
   }
 
   .pill__kbd {
@@ -260,15 +280,21 @@
 
   .cross {
     position: fixed;
-    top: 50%;
-    left: 50%;
+    top: 0;
+    left: 0;
     width: 14px;
     height: 14px;
-    margin: -7px 0 0 -7px;
-    z-index: 15;
+    z-index: 25;
     pointer-events: none;
-    opacity: 0.55;
+    opacity: 0.72;
     mix-blend-mode: difference;
+    will-change: transform;
+  }
+
+  .cross--center {
+    top: 50%;
+    left: 50%;
+    margin: -7px 0 0 -7px;
   }
 
   .cross::before,
@@ -294,50 +320,32 @@
 
   .aim {
     position: fixed;
-    top: calc(50% + 14px);
-    left: calc(50% + 14px);
-    z-index: 18;
+    top: 0;
+    left: 0;
+    z-index: 26;
     pointer-events: none;
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    padding: 5px 10px;
+    padding: 5px 11px;
     border-radius: 999px;
-    background: rgb(13 14 18 / 0.84);
+    background: rgb(13 14 18 / 0.88);
     border: 1px solid var(--line-dark);
     font-family: var(--font-mono);
     font-size: 11px;
     letter-spacing: 0.08em;
     color: var(--surface-ivory);
+    will-change: transform;
+  }
+
+  .aim--center {
+    top: calc(50% + 14px);
+    left: calc(50% + 14px);
   }
 
   .aim__key {
     color: var(--vzla-gold);
-  }
-
-  .cursor-label {
-    position: fixed;
-    top: 0;
-    left: 0;
-    z-index: 25;
-    pointer-events: none;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 6px 11px;
-    border-radius: 999px;
-    background: var(--surface-ivory);
-    color: var(--bg-obsidian);
-    font-size: 12px;
-    font-weight: 600;
-    box-shadow: 0 6px 20px rgb(0 0 0 / 0.35);
-    will-change: transform;
-  }
-
-  .cursor-label__action {
-    color: var(--vzla-blue);
-    font-family: var(--font-mono);
-    font-size: 11px;
+    font-weight: 700;
   }
 
   .hint {
@@ -407,8 +415,7 @@
 
     .pill--desktop,
     .pill__mono,
-    .pill__kbd,
-    .telemetry__coords {
+    .pill__kbd {
       display: none;
     }
 

@@ -101,13 +101,17 @@
       );
     });
   });
-
-  function handleOpenChange(nextOpen: boolean) {
-    if (!nextOpen) onClose();
-  }
 </script>
 
-<Dialog {open} onOpenChange={handleOpenChange} modal>
+<Dialog
+  bind:open={
+    () => open,
+    (next) => {
+      if (!next) onClose();
+    }
+  }
+  modal
+>
   <DialogBackdrop class="search-backdrop" />
   <DialogContent class="search-modal">
     <div class="search-modal__head">

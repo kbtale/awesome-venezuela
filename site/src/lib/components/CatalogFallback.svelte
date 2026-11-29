@@ -40,7 +40,7 @@
   </header>
 
   <section class="classic-hero">
-    <p class="classic-kicker">{copy.hero.kicker.toUpperCase()} · {copy.hero.coords}</p>
+    <p class="classic-kicker">{copy.hero.kicker.toUpperCase()}</p>
     <h1>
       {copy.hero.line1}
       <em>{copy.hero.line2}</em>
