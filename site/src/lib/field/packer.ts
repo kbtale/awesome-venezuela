@@ -34,6 +34,7 @@ export type TileKind =
   | 'hero'
   | 'overview'
   | 'clock'
+  | 'made-in-ve'
   | 'fields-header'
   | 'category'
   | 'project'
@@ -291,6 +292,19 @@ export function packWorld(catalog: Catalog): PackedWorld {
       y: clockPos.y,
       w: FIELD_CONFIG.colWidth,
       h: 230,
+      interactive: false
+    })
+  );
+
+  const madePos = placeSingle(5, 290);
+  tiles.push(
+    makeTile({
+      id: 'made-in-ve',
+      kind: 'made-in-ve',
+      x: madePos.x,
+      y: madePos.y,
+      w: FIELD_CONFIG.colWidth,
+      h: 290,
       interactive: false
     })
   );

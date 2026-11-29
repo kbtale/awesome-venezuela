@@ -296,6 +296,47 @@ function paintOverview(
   drawLeft(ctx, summary, PAD, h - PAD);
 }
 
+function paintMadeInVenezuela(
+  ctx: CanvasRenderingContext2D,
+  w: number,
+  h: number,
+  locale: Locale
+): void {
+  const copy = COPY[locale];
+  ctx.fillStyle = PALETTE.obsidian;
+  ctx.fillRect(0, 0, w, h);
+
+  ctx.strokeStyle = 'rgba(239, 236, 228, 0.16)';
+  ctx.lineWidth = 1.5;
+  ctx.strokeRect(14, 14, w - 28, h - 28);
+
+  drawFlagCanvas(ctx, (w - 42) / 2, PAD + 14, 42, 28);
+
+  const text = copy.filler.madeInVenezuela;
+  const size = fitFont(
+    ctx,
+    text,
+    w - PAD * 2 - 16,
+    38,
+    (px) => `italic 400 ${px}px "Fraunces", serif`,
+    22
+  );
+  ctx.fillStyle = PALETTE.ivory;
+  ctx.font = `italic 400 ${size}px "Fraunces", serif`;
+  const box = inkBox(ctx, text);
+  ctx.fillText(text, (w - box.width) / 2, h * 0.62);
+
+  const barW = 90;
+  const barX = (w - barW) / 2;
+  const barY = h - PAD - 12;
+  ctx.fillStyle = PALETTE.gold;
+  ctx.fillRect(barX, barY, 30, 3);
+  ctx.fillStyle = PALETTE.blue;
+  ctx.fillRect(barX + 30, barY, 30, 3);
+  ctx.fillStyle = PALETTE.red;
+  ctx.fillRect(barX + 60, barY, 30, 3);
+}
+
 function paintClock(
   ctx: CanvasRenderingContext2D,
   w: number,
@@ -796,6 +837,9 @@ export function createTileTextures(
         break;
       case 'clock':
         paintClock(ctx, tile.w, tile.h, locale);
+        break;
+      case 'made-in-ve':
+        paintMadeInVenezuela(ctx, tile.w, tile.h, locale);
         break;
       case 'fields-header':
         paintFieldsHeader(ctx, tile.w, tile.h, locale);

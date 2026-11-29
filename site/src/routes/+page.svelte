@@ -5,6 +5,7 @@
   import DetailSheet from '$lib/components/DetailSheet.svelte';
   import HudOverlay from '$lib/components/HudOverlay.svelte';
   import SearchOverlay from '$lib/components/SearchOverlay.svelte';
+  import AvLogo from '$lib/components/AvLogo.svelte';
   import {
     createSpatialEngine,
     type SpatialEngine,
@@ -18,6 +19,7 @@
 
   let stageHost = $state<HTMLDivElement | null>(null);
   let locale = $state<Locale>('en');
+  let loading = $state(true);
   let classicMode = $state(false);
   let webglAvailable = $state(true);
   let reducedMotion = $state(false);
@@ -140,6 +142,10 @@
       } catch {
         webglAvailable = false;
         classicMode = true;
+      } finally {
+        window.requestAnimationFrame(() => {
+          loading = false;
+        });
       }
     });
 
@@ -173,6 +179,15 @@
 </script>
 
 <div class="app-root" class:is-classic={classicMode}>
+  <div class="loader" class:loader--done={!loading} aria-hidden={!loading}>
+    <div class="loader__inner">
+      <AvLogo openAmount={loading ? 0.35 : 0} />
+      <div class="loader__bar">
+        <span class="loader__fill"></span>
+      </div>
+    </div>
+  </div>
+
   <div class="stage-host" bind:this={stageHost} hidden={classicMode}></div>
 
   {#if !classicMode}
@@ -241,5 +256,61 @@
     inset: 0;
     z-index: 1;
     overflow: hidden;
+  }
+
+  .loader {
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    display: grid;
+    place-items: center;
+    background: var(--bg-obsidian);
+    opacity: 1;
+    transition: opacity 480ms cubic-bezier(0.2, 0.8, 0.1, 1), visibility 480ms ease;
+  }
+
+  .loader--done {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .loader__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+  }
+
+  .loader__bar {
+    width: 140px;
+    height: 2px;
+    background: rgb(239 236 228 / 0.14);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .loader__fill {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, var(--vzla-gold), var(--vzla-blue), var(--vzla-red));
+    transform-origin: left center;
+    animation: loader-sweep 1.1s ease-in-out infinite;
+  }
+
+  @keyframes loader-sweep {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .loader {
+      transition: none;
+    }
+
+    .loader__fill {
+      animation: none;
+    }
   }
 </style>

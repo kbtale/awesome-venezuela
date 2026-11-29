@@ -60,6 +60,7 @@ export interface CopyBundle {
   };
   filler: {
     builtHere: string;
+    madeInVenezuela: string;
     openSource: string;
     exploreFreely: string;
     disciplines: [string, string, string, string];
@@ -159,6 +160,7 @@ export const COPY: Record<Locale, CopyBundle> = {
     },
     filler: {
       builtHere: 'Built here.',
+      madeInVenezuela: 'Made in Venezuela.',
       openSource: 'Open source.',
       exploreFreely: 'Explore freely',
       disciplines: ['Systems', 'Finance', 'DevOps', 'Web']
@@ -256,6 +258,7 @@ export const COPY: Record<Locale, CopyBundle> = {
     },
     filler: {
       builtHere: 'Hecho aquí.',
+      madeInVenezuela: 'Hecho en Venezuela.',
       openSource: 'Código abierto.',
       exploreFreely: 'Explora libre',
       disciplines: ['Sistemas', 'Finanzas', 'DevOps', 'Web']
