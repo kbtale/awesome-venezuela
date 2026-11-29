@@ -6,6 +6,7 @@
     DialogContent,
     DialogTitle
   } from '@ui-sdk/svelte/dialog';
+  import { rankProjects } from '$lib/field/packer';
   import { categoryAccentColor, PALETTE } from '$lib/field/palette';
   import { COPY } from '$lib/i18n';
   import type { Catalog, Locale, SheetSelection } from '$lib/types';
@@ -54,7 +55,7 @@
 
   const allItems = $derived.by<SearchItem[]>(() => {
     const items: SearchItem[] = [];
-    catalog.projects.forEach((project, index) => {
+    rankProjects(catalog.projects).forEach(({ project, index }) => {
       items.push({
         id: `project:${project.slug}`,
         tileId: `project:${project.slug}`,

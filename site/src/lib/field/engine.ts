@@ -160,7 +160,8 @@ export function createSpatialEngine(
   let flightPulse = 0;
   let hoveredTileId: string | null = null;
   let aimedTileId: string | null = null;
-  let currentProjectIndex = 0;
+  let nextProjectCursor = 0;
+  let activeProjectIndex = 0;
   let lastHeading = 0;
   let cursorX = viewportW / 2;
   let cursorY = viewportH / 2;
@@ -528,6 +529,11 @@ export function createSpatialEngine(
       lastTelemetryTime = now;
       const hoveredTile = hoveredTileId ? runtimes.get(hoveredTileId)?.tile : undefined;
       const aimedTile = aimedTileId ? runtimes.get(aimedTileId)?.tile : undefined;
+      if (hoveredTile?.projectIndex !== undefined) {
+        activeProjectIndex = hoveredTile.projectIndex;
+      } else if (aimedTile?.projectIndex !== undefined) {
+        activeProjectIndex = aimedTile.projectIndex;
+      }
       callbacks.onTelemetry({
         speed: smoothSpeed,
         aimLabel: aimedTile ? tileDisplayName(aimedTile, locale) : null,
@@ -536,7 +542,7 @@ export function createSpatialEngine(
         cursorX,
         cursorY,
         usingKeyboard,
-        projectIndex: currentProjectIndex
+        projectIndex: activeProjectIndex
       });
     }
   };
@@ -558,8 +564,9 @@ export function createSpatialEngine(
     },
     flyNextProject: () => {
       if (world.projectTiles.length === 0) return;
-      const tile = world.projectTiles[currentProjectIndex % world.projectTiles.length];
-      currentProjectIndex = (currentProjectIndex + 1) % world.projectTiles.length;
+      const tile = world.projectTiles[nextProjectCursor % world.projectTiles.length];
+      activeProjectIndex = tile.projectIndex ?? nextProjectCursor % world.projectTiles.length;
+      nextProjectCursor = (nextProjectCursor + 1) % world.projectTiles.length;
 
       const diag = Math.hypot(viewportW / baseZoom, viewportH / baseZoom);
       const minDist = diag * FIELD_CONFIG.projectMinDist;
@@ -590,6 +597,9 @@ export function createSpatialEngine(
     flyToTileId: (tileId: string) => {
       const runtime = runtimes.get(tileId);
       if (!runtime) return;
+      if (runtime.tile.projectIndex !== undefined) {
+        activeProjectIndex = runtime.tile.projectIndex;
+      }
       const copy = nearestCopyCenter(runtime.tile);
       flyToPoint(copy.x, copy.y, () => pulseTileHighlight(tileId));
     },

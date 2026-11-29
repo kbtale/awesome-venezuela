@@ -96,7 +96,7 @@ const SPOTLIGHT_ORDER = [
 
 const FEATURED_SLUGS = new Set(SPOTLIGHT_ORDER.slice(0, 8));
 
-function rankProjects(projects: CatalogProject[]): Array<{
+export function rankProjects(projects: CatalogProject[]): Array<{
   project: CatalogProject;
   index: number;
   wide: boolean;
@@ -121,7 +121,7 @@ function rankProjects(projects: CatalogProject[]): Array<{
 
   return ranked.map((entry, rankIndex) => ({
     project: entry.project,
-    index: entry.index,
+    index: rankIndex,
     wide: hasStars ? rankIndex < 8 : FEATURED_SLUGS.has(entry.project.slug)
   }));
 }
