@@ -1,0 +1,33 @@
+{
+  "name": "awesome-venezuela-site",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite dev",
+    "build": "vite build",
+    "preview": "vite preview",
+    "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@ui-sdk/core": "latest",
+    "@ui-sdk/svelte": "latest",
+    "gsap": "^3.12.7",
+    "three": "^0.175.0"
+  },
+  "devDependencies": {
+    "@fontsource/fraunces": "^5.2.5",
+    "@fontsource/space-grotesk": "^5.2.5",
+    "@fontsource/space-mono": "^5.2.5",
+    "@sveltejs/adapter-static": "^3.0.8",
+    "@sveltejs/kit": "^2.20.4",
+    "@sveltejs/vite-plugin-svelte": "^5.0.3",
+    "@types/three": "^0.175.0",
+    "svelte": "^5.25.0",
+    "svelte-check": "^4.1.6",
+    "typescript": "^5.8.3",
+    "vite": "^6.2.5",
+    "vitest": "^3.1.3"
+  }
+}
