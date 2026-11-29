@@ -1,0 +1,21 @@
+{
+  "name": "awesome-venezuela",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.11.0",
+  "scripts": {
+    "parse": "tsx scripts/parse-readme.ts",
+    "enrich": "tsx scripts/enrich-github.ts",
+    "validate": "tsx scripts/validate-readme.ts",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "lint": "tsc --noEmit && tsx scripts/validate-readme.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "tsx": "^4.19.4",
+    "typescript": "^5.8.3",
+    "vitest": "^3.1.3"
+  }
+}

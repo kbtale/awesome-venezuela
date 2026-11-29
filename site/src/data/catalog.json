@@ -1,0 +1,476 @@
+{
+  "generatedAt": "2026-11-29T20:10:13.396Z",
+  "categories": [
+    {
+      "id": "systems-runtimes",
+      "title": {
+        "en": "Systems & Runtimes",
+        "es": "Sistemas y Runtimes"
+      },
+      "projectSlugs": [
+        "microcoreos",
+        "nodepp"
+      ]
+    },
+    {
+      "id": "p2p-finance",
+      "title": {
+        "en": "P2P & Finance",
+        "es": "P2P y Finanzas"
+      },
+      "projectSlugs": [
+        "chitty-bcv-api",
+        "latinchain-platform",
+        "lnp2pbot",
+        "mostro",
+        "usaprais"
+      ]
+    },
+    {
+      "id": "devops-tools",
+      "title": {
+        "en": "DevOps & Tools",
+        "es": "DevOps y Tools"
+      },
+      "projectSlugs": [
+        "anylinux-appimages",
+        "appjail",
+        "tatsu"
+      ]
+    },
+    {
+      "id": "web-libraries",
+      "title": {
+        "en": "Web & Libraries",
+        "es": "Web y Librerías"
+      },
+      "projectSlugs": [
+        "remix-auth-auth0",
+        "rif-php",
+        "user-auditable-for-laravel"
+      ]
+    },
+    {
+      "id": "mobile-apps",
+      "title": {
+        "en": "Mobile Apps",
+        "es": "Aplicaciones Móviles"
+      },
+      "projectSlugs": [
+        "boomingmusic"
+      ]
+    },
+    {
+      "id": "osint-social",
+      "title": {
+        "en": "OSINT & Social",
+        "es": "OSINT y Social"
+      },
+      "projectSlugs": [
+        "osint-d2"
+      ]
+    },
+    {
+      "id": "suggested-repositories-resources",
+      "title": {
+        "en": "Suggested Repositories & Resources",
+        "es": "Repositorios y Recursos Sugeridos"
+      },
+      "projectSlugs": [
+        "venezuela-juega"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "slug": "microcoreos",
+      "name": "MicroCoreOS",
+      "url": "https://github.com/theanibalos/MicroCoreOS",
+      "categoryId": "systems-runtimes",
+      "authors": [
+        {
+          "name": "theanibalos",
+          "url": "https://github.com/theanibalos"
+        }
+      ],
+      "description": {
+        "en": "Built for AI-assisted development, this microkernel uses a strict \"one file, one feature\" approach. It generates a live system manifest called `AI_CONTEXT.md` on boot, giving AI agents exactly the context they need to build new features without breaking the architecture.",
+        "es": "Creado para el desarrollo asistido por IA, este microkernel utiliza un enfoque estricto de \"un archivo, un feature\". Genera un system manifest en vivo llamado `AI_CONTEXT.md` en el boot, dándole a los AI agents exactamente el contexto que necesitan para construir nuevos features sin romper la arquitectura."
+      }
+    },
+    {
+      "slug": "nodepp",
+      "name": "Nodepp",
+      "url": "https://github.com/NodeppOfficial/nodepp",
+      "categoryId": "systems-runtimes",
+      "authors": [
+        {
+          "name": "EDBCREPO",
+          "url": "https://github.com/EDBCREPO"
+        }
+      ],
+      "description": {
+        "en": "This C++ runtime lets you write asynchronous code that runs anywhere from a tiny microcontroller to a cloud server. It bypasses virtual machines and garbage collectors to talk directly to the hardware, which keeps resource usage incredibly low.",
+        "es": "Este runtime de C++ te permite escribir código asíncrono que corre en cualquier lugar, desde un pequeño microcontrolador hasta un cloud server. Omite las virtual machines y los garbage collectors para hablar directamente con el hardware, lo que mantiene el uso de recursos increíblemente bajo."
+      }
+    },
+    {
+      "slug": "chitty-bcv-api",
+      "name": "Chitty BCV API",
+      "url": "https://github.com/chitty400/chitty-bcv-api",
+      "categoryId": "p2p-finance",
+      "authors": [
+        {
+          "name": "chitty400",
+          "url": "https://github.com/chitty400"
+        }
+      ],
+      "description": {
+        "en": "A public API that provides INPC (CPI) data beyond just the daily BCV rate. It is the only known API that delivers inflation figures. It updates in the early morning hours, ensuring accuracy even if the BCV publishes tomorrow's rate at 4 PM and subsequently modifies it at 6 PM.",
+        "es": "API pública que expone datos del INPC más allá de solo la tasa BCV del día. Es la única API conocida que entrega inflación. Actualiza de madrugada evitando que, si el BCV actualiza la tasa de mañana desde hoy a las 4 pm y luego la cambia a las 6 pm, la tasa quede mal."
+      }
+    },
+    {
+      "slug": "latinchain-platform",
+      "name": "LatinChain Platform",
+      "url": "https://github.com/pi-apps/LatinChain",
+      "categoryId": "p2p-finance",
+      "authors": [
+        {
+          "name": "rockcesar",
+          "url": "https://github.com/rockcesar"
+        }
+      ],
+      "description": {
+        "en": "This blockchain application enables Pioneers to play games, using the authentication and payment functionalities of the Pi SDK. One of the 2021 Pi Hackathon winners.",
+        "es": "Esta aplicación basada en blockchain permite a los Pioneros jugar utilizando las funcionalidades de autenticación y pago del SDK de Pi. Fue una de las ganadoras del Pi Hackathon 2021."
+      }
+    },
+    {
+      "slug": "lnp2pbot",
+      "name": "LNp2pBot",
+      "url": "https://github.com/lnp2pBot/bot",
+      "categoryId": "p2p-finance",
+      "authors": [
+        {
+          "name": "grunch",
+          "url": "https://github.com/grunch"
+        }
+      ],
+      "description": {
+        "en": "This Telegram bot handles peer-to-peer Bitcoin trades using the Lightning Network without ever touching your funds. It uses \"hold invoices\" as a trustless escrow, meaning trades only settle when both sides confirm the fiat payment.",
+        "es": "Este bot de Telegram maneja trades de Bitcoin peer-to-peer usando la Lightning Network sin tocar nunca tus fondos. Utiliza \"hold invoices\" como un escrow trustless, lo que significa que los trades solo se liquidan cuando ambas partes confirman el pago en fiat."
+      }
+    },
+    {
+      "slug": "mostro",
+      "name": "Mostro",
+      "url": "https://github.com/MostroP2P/mostro",
+      "categoryId": "p2p-finance",
+      "authors": [
+        {
+          "name": "grunch",
+          "url": "https://github.com/grunch"
+        }
+      ],
+      "description": {
+        "en": "Mostro runs a decentralized P2P exchange on top of the Lightning Network and Nostr. It focuses on censorship resistance and privacy, enabling KYC-free trading with a built-in dispute system that works without a central authority.",
+        "es": "Mostro ejecuta un exchange P2P descentralizado sobre la Lightning Network y Nostr. Se enfoca en la resistencia a la censura y la privacidad, permitiendo un trading libre de KYC con un sistema de disputas integrado que funciona sin una autoridad central."
+      }
+    },
+    {
+      "slug": "usaprais",
+      "name": "usaprais",
+      "url": "https://github.com/platanus-hack/platanus-hack-26-ve-team-10",
+      "website": "https://usaprais.com",
+      "categoryId": "p2p-finance",
+      "authors": [
+        {
+          "name": "Pleo2",
+          "url": "https://github.com/Pleo2"
+        },
+        {
+          "name": "enriqueuz",
+          "url": "https://github.com/enriqueuz"
+        },
+        {
+          "name": "roybertparada",
+          "url": "https://github.com/roybertparada"
+        },
+        {
+          "name": "diegogallovich",
+          "url": "https://github.com/diegogallovich"
+        },
+        {
+          "name": "colarussozz",
+          "url": "https://github.com/colarussozz"
+        }
+      ],
+      "description": {
+        "en": "Price comparison for Venezuela (usaprais.com). It searches the main sales channels for a product and shows where it's cheapest, sorted by USD price, with the original price, the exchange rate used and a merchant trust score. Its assistant, Prais, works on the web, on WhatsApp and as an MCP server for ChatGPT and Claude.",
+        "es": "Comparador de precios para Venezuela (usaprais.com). Busca un producto en los principales canales de venta y muestra dónde está más barato, ordenado por precio en USD, con el precio original, la tasa de cambio usada y un puntaje de confianza del comercio. Su asistente, Prais, funciona en la web, en WhatsApp y como servidor MCP para ChatGPT y Claude."
+      }
+    },
+    {
+      "slug": "anylinux-appimages",
+      "name": "Anylinux-AppImages",
+      "url": "https://github.com/pkgforge-dev/Anylinux-AppImages",
+      "categoryId": "devops-tools",
+      "authors": [
+        {
+          "name": "Samueru-sama",
+          "url": "https://github.com/Samueru-sama"
+        }
+      ],
+      "description": {
+        "en": "These AppImages are designed to run on virtually any Linux distro, even ancient ones. Each image bundles all necessary dependencies and uses a smart fallback system to ensure software keeps working regardless of the host setup.",
+        "es": "Estas AppImages están diseñadas para correr en prácticamente cualquier distro de Linux, incluso en las más antiguas. Empaquetan cada dependency y usan un sistema inteligente de fallback para asegurar que el software siga funcionando sin importar el setup del host."
+      }
+    },
+    {
+      "slug": "appjail",
+      "name": "AppJail",
+      "url": "https://github.com/DtxdF/AppJail",
+      "categoryId": "devops-tools",
+      "authors": [
+        {
+          "name": "DtxdF",
+          "url": "https://github.com/DtxdF"
+        }
+      ],
+      "description": {
+        "en": "Manage FreeBSD jails as easily as modern containers with this orchestration framework. It automates complex networking and deployment tasks through a modular setup that doesn't mess with your host's core configuration.",
+        "es": "Framework para manejar jails de FreeBSD como los containers modernos. Sirve para automatiza tareas complejas de networking y deployment a través de un setup modular que no interfiere con la configuración central del host."
+      }
+    },
+    {
+      "slug": "tatsu",
+      "name": "TatSu",
+      "url": "https://github.com/neogeny/TatSu",
+      "categoryId": "devops-tools",
+      "authors": [
+        {
+          "name": "apalala",
+          "url": "https://github.com/apalala"
+        }
+      ],
+      "description": {
+        "en": "A PEG parser generator that converts EBNF grammars into executable Python code. Unlike other systems, it can handle rules that reference themselves directly without infinite loops, and it builds clean Abstract Syntax Trees (ASTs) for analyzing complex data.",
+        "es": "Generador de parsers PEG que convierte gramáticas EBNF en código Python ejecutable. A diferencia de otros sistemas, puede manejar reglas que se refieren a sí mismas directamente sin entrar en bucles infinitos, y construye árboles de sintaxis (AST) para facilitar el análisis de datos complejos."
+      }
+    },
+    {
+      "slug": "remix-auth-auth0",
+      "name": "remix-auth-auth0",
+      "url": "https://github.com/danestves/remix-auth-auth0",
+      "categoryId": "web-libraries",
+      "authors": [
+        {
+          "name": "danestves",
+          "url": "https://github.com/danestves"
+        }
+      ],
+      "description": {
+        "en": "This plugin adds Auth0 support to Remix apps by handling the entire OAuth2 cycle. It gives you full control over tokens and session cookies, making it easier to drop enterprise-level security into your web projects.",
+        "es": "Este plugin añade soporte de Auth0 a las apps de Remix manejando todo el ciclo de OAuth2. Te da control total sobre los tokens y las session cookies, haciendo más fácil integrar seguridad de nivel enterprise en los proyectos web."
+      }
+    },
+    {
+      "slug": "rif-php",
+      "name": "RIF-PHP",
+      "url": "https://github.com/3rn3st0/rif-php",
+      "categoryId": "web-libraries",
+      "authors": [
+        {
+          "name": "3rn3st0",
+          "url": "https://github.com/3rn3st0"
+        }
+      ],
+      "description": {
+        "en": "A professional PHP library to validate, format and generate RIF (Tax Information Registry) numbers from Venezuela. In this project, all documentation is in Spanish.",
+        "es": "Librería de PHP para validar, formatear y generar números de RIF (Registro de Información Fiscal) de Venezuela. Toda la documentación está disponible en español."
+      }
+    },
+    {
+      "slug": "user-auditable-for-laravel",
+      "name": "User Auditable for Laravel",
+      "url": "https://github.com/3rn3st0/user-auditable-for-laravel",
+      "categoryId": "web-libraries",
+      "authors": [
+        {
+          "name": "3rn3st0",
+          "url": "https://github.com/3rn3st0"
+        }
+      ],
+      "description": {
+        "en": "A Laravel package that provides user auditing capabilities for your database tables and Eloquent models. Easily track which users create, update, and delete records in your application.",
+        "es": "Paquete de Laravel que proporciona capacidades de auditoría para tablas de base de datos y modelos de Eloquent. Permite rastrear qué usuarios crean, actualizan y eliminan registros en la aplicación."
+      }
+    },
+    {
+      "slug": "boomingmusic",
+      "name": "BoomingMusic",
+      "url": "https://github.com/mardous/BoomingMusic",
+      "categoryId": "mobile-apps",
+      "authors": [
+        {
+          "name": "mardous",
+          "url": "https://github.com/mardous"
+        }
+      ],
+      "description": {
+        "en": "A clean, fast, and feature-rich music player for Android with a modern Material You design. It offers support for word-by-word synchronized lyrics (TTML/LRC), a 15-band equalizer with AutoEq profiles, and native Android Auto integration.",
+        "es": "Reproductor de música para Android ligero, rápido y repleto de funciones con un diseño Material You moderno. Ofrece soporte para letras sincronizadas palabra por palabra (TTML/LRC), un ecualizador de 15 bandas con perfiles AutoEq e integración nativa con Android Auto."
+      }
+    },
+    {
+      "slug": "osint-d2",
+      "name": "OSINT-D2",
+      "url": "https://github.com/Doble-2/osint-d2",
+      "categoryId": "osint-social",
+      "authors": [
+        {
+          "name": "Doble-2",
+          "url": "https://github.com/Doble-2"
+        }
+      ],
+      "description": {
+        "en": "Sweep through usernames and emails across dozens of sources with this intelligence tool. It uses an asynchronous pipeline and AI to turn raw data into structured profiles, which you can then export as polished PDF or HTML reports.",
+        "es": "Tool de OSINT que reúne información pública basada en usernames y emails. Utiliza un pipeline asíncrono e IA para analizar la raw data y generar perfiles estructurados, permitiendo la exportación de los resultados a formato PDF o HTML."
+      }
+    },
+    {
+      "slug": "venezuela-juega",
+      "name": "Venezuela Juega",
+      "url": "https://github.com/aesthezel/venezuela-juega",
+      "website": "https://venezuelajuega.com",
+      "categoryId": "suggested-repositories-resources",
+      "authors": [
+        {
+          "name": "aesthezel",
+          "url": "https://github.com/aesthezel"
+        }
+      ],
+      "description": {
+        "en": "An open-source historical archive documenting the Venezuelan video game industry from 1983 to the present. Built on five years of deep research, the project is nonprofit and released under a public domain philosophy.",
+        "es": "Archivo histórico y open-source que documenta la industria nacional de videojuegos desde 1983 hasta hoy. Es un proyecto sin fines de lucro basado en cinco años de investigación y publicado bajo una filosofía de dominio público."
+      }
+    }
+  ],
+  "creators": [
+    {
+      "slug": "anibalos",
+      "name": "AnibalOS",
+      "url": "https://www.youtube.com/@AnibalOS/",
+      "description": {
+        "en": "Technical demonstrations of homelab, self-hosting, Linux, and automation.",
+        "es": "Exploración de Homelab, Self-Hosting, Linux y automatización."
+      }
+    },
+    {
+      "slug": "cesar-opensource-expert-rockcesar",
+      "name": "César OpenSource Expert (rockcesar)",
+      "url": "https://www.youtube.com/@rockcesar85/",
+      "description": {
+        "en": "Open-source, IRL, and more. 2021 Pi Hackathon winner.",
+        "es": "Open source, IRL y más. Ganador del Pi Hackathon 2021."
+      }
+    },
+    {
+      "slug": "daniela-barazarte-ingeniela",
+      "name": "Daniela Barazarte (Ingeniela)",
+      "url": "https://www.youtube.com/@ingeniela/",
+      "description": {
+        "en": "Software engineering and technology education. Co-founder of Innovamente.",
+        "es": "Ingeniería de software y comunicación tecnológica. Co-fundadora de Innovamente."
+      }
+    },
+    {
+      "slug": "daveops",
+      "name": "DaveOps",
+      "url": "https://www.youtube.com/@DaveOps/",
+      "description": {
+        "en": "Technical documentation and tutorials regarding DevOps, Cloud, and infrastructure.",
+        "es": "Contenido técnico sobre DevOps, Cloud y herramientas de infraestructura."
+      }
+    }
+  ],
+  "legacy": [
+    {
+      "slug": "doom-nvim",
+      "name": "Doom Nvim",
+      "url": "https://github.com/doom-neovim/doom-nvim",
+      "authors": [
+        {
+          "name": "NTBBloodbath",
+          "url": "https://github.com/NTBBloodbath"
+        }
+      ],
+      "description": {
+        "en": "Modular configuration framework for Neovim. Currently undergoing a major refactor and rewrite.",
+        "es": "Framework de configuración modular para Neovim. Actualmente en un proceso importante de refactor y rewrite."
+      },
+      "lastActivity": {
+        "en": "3 years ago",
+        "es": "Hace 3 años"
+      }
+    },
+    {
+      "slug": "forthos",
+      "name": "ForthOS",
+      "url": "https://github.com/jdinunzio/forthos",
+      "authors": [
+        {
+          "name": "jdinunzio",
+          "url": "https://github.com/jdinunzio"
+        }
+      ],
+      "description": {
+        "en": "Experimental x86 operating system and Forth interpreter built from the ground up.",
+        "es": "Sistema operativo x86 experimental y Forth interpreter construido desde cero."
+      },
+      "lastActivity": {
+        "en": "17 years ago",
+        "es": "Hace 17 años"
+      }
+    },
+    {
+      "slug": "hunter",
+      "name": "Hunter",
+      "url": "https://github.com/milmazz/hunter",
+      "authors": [
+        {
+          "name": "milmazz",
+          "url": "https://github.com/milmazz"
+        }
+      ],
+      "description": {
+        "en": "Elixir client library for Mastodon and GNU social-compatible platforms.",
+        "es": "Librería client de Elixir para Mastodon y plataformas compatibles con GNU social."
+      },
+      "lastActivity": {
+        "en": "4 years ago",
+        "es": "Hace 4 años"
+      }
+    },
+    {
+      "slug": "turpial",
+      "name": "Turpial",
+      "url": "https://github.com/satanas/Turpial",
+      "authors": [
+        {
+          "name": "satanas",
+          "url": "https://github.com/satanas"
+        }
+      ],
+      "description": {
+        "en": "Lightweight microblogging client with Gtk, Qt, and CLI interfaces.",
+        "es": "Client de microblogging ligero con interfaces Gtk, Qt y CLI."
+      },
+      "lastActivity": {
+        "en": "10 years ago",
+        "es": "Hace 10 años"
+      }
+    }
+  ]
+}
