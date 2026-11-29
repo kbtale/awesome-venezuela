@@ -1,7 +1,7 @@
 <script lang="ts">
-  import { categoryAccentColor } from '$lib/field/palette';
-  import { COPY } from '$lib/i18n';
-  import type { Catalog, Locale } from '$lib/types';
+  import { categoryAccentColor } from '#lib/field/palette';
+  import { COPY } from '#lib/i18n';
+  import type { Catalog, Locale } from '#lib/types';
   import AvLogo from './AvLogo.svelte';
 
   let {

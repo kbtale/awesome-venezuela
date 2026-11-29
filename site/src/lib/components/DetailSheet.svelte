@@ -7,9 +7,9 @@
     DialogDescription,
     DialogTitle
   } from '@ui-sdk/svelte/dialog';
-  import { categoryAccentColor } from '$lib/field/palette';
-  import { COPY } from '$lib/i18n';
-  import type { Catalog, Locale, SheetSelection } from '$lib/types';
+  import { categoryAccentColor } from '#lib/field/palette';
+  import { COPY } from '#lib/i18n';
+  import type { Catalog, Locale, SheetSelection } from '#lib/types';
 
   let {
     selection,

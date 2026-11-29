@@ -3,6 +3,10 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
+  "imports": {
+    "#lib/*": "./src/lib/*",
+    "#data/*": "./src/data/*"
+  },
   "scripts": {
     "dev": "vite dev",
     "build": "vite build",
@@ -11,23 +15,23 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@ui-sdk/core": "latest",
-    "@ui-sdk/svelte": "latest",
+    "@ui-sdk/core": "0.1.0-beta.19",
+    "@ui-sdk/svelte": "0.1.0-beta.19",
     "gsap": "^3.12.7",
-    "three": "^0.175.0"
+    "three": "^0.187.0"
   },
   "devDependencies": {
     "@fontsource/fraunces": "^5.2.5",
     "@fontsource/space-grotesk": "^5.2.5",
     "@fontsource/space-mono": "^5.2.5",
-    "@sveltejs/adapter-static": "^3.0.8",
-    "@sveltejs/kit": "^2.20.4",
-    "@sveltejs/vite-plugin-svelte": "^5.0.3",
-    "@types/three": "^0.175.0",
-    "svelte": "^5.25.0",
-    "svelte-check": "^4.1.6",
-    "typescript": "^5.8.3",
-    "vite": "^6.2.5",
+    "@sveltejs/adapter-static": "^4.0.1",
+    "@sveltejs/kit": "^3.4.1",
+    "@sveltejs/vite-plugin-svelte": "^7.3.2",
+    "@types/three": "^0.187.0",
+    "svelte": "^5.59.2",
+    "svelte-check": "^4.7.8",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.0",
     "vitest": "^4.1.11"
   }
 }

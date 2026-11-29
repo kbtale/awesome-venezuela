@@ -1,18 +1,18 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import catalogData from '$data/catalog.json';
-  import CatalogFallback from '$lib/components/CatalogFallback.svelte';
-  import DetailSheet from '$lib/components/DetailSheet.svelte';
-  import HudOverlay from '$lib/components/HudOverlay.svelte';
-  import SearchOverlay from '$lib/components/SearchOverlay.svelte';
-  import AvLogo from '$lib/components/AvLogo.svelte';
+  import catalogData from '#data/catalog.json';
+  import CatalogFallback from '#lib/components/CatalogFallback.svelte';
+  import DetailSheet from '#lib/components/DetailSheet.svelte';
+  import HudOverlay from '#lib/components/HudOverlay.svelte';
+  import SearchOverlay from '#lib/components/SearchOverlay.svelte';
+  import AvLogo from '#lib/components/AvLogo.svelte';
   import {
     createSpatialEngine,
     type SpatialEngine,
     type TelemetrySnapshot
-  } from '$lib/field/engine';
-  import type { WorldTile } from '$lib/field/packer';
-  import type { Catalog, Locale, SheetSelection } from '$lib/types';
+  } from '#lib/field/engine';
+  import type { WorldTile } from '#lib/field/packer';
+  import type { Catalog, Locale, SheetSelection } from '#lib/types';
 
   const catalog = catalogData as Catalog;
   const LANG_STORAGE_KEY = 'awesome-ve:lang';
