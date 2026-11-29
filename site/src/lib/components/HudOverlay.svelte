@@ -1,8 +1,8 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import { COPY } from '$lib/i18n';
-  import type { TelemetrySnapshot } from '$lib/field/engine';
-  import type { Locale } from '$lib/types';
+  import { COPY } from '#lib/i18n';
+  import type { TelemetrySnapshot } from '#lib/field/engine';
+  import type { Locale } from '#lib/types';
   import AvLogo from './AvLogo.svelte';
 
   let {

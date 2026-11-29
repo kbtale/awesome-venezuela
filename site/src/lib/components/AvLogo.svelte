@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { EMBLEM_PIECES, EMBLEM_STARS } from '$lib/field/logo';
-  import { PALETTE } from '$lib/field/palette';
+  import { EMBLEM_PIECES, EMBLEM_STARS } from '#lib/field/logo';
+  import { PALETTE } from '#lib/field/palette';
 
   let { openAmount = 0 }: { openAmount?: number } = $props();
 

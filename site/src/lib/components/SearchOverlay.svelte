@@ -6,10 +6,10 @@
     DialogContent,
     DialogTitle
   } from '@ui-sdk/svelte/dialog';
-  import { rankProjects } from '$lib/field/packer';
-  import { categoryAccentColor, PALETTE } from '$lib/field/palette';
-  import { COPY } from '$lib/i18n';
-  import type { Catalog, Locale, SheetSelection } from '$lib/types';
+  import { rankProjects } from '#lib/field/packer';
+  import { categoryAccentColor, PALETTE } from '#lib/field/palette';
+  import { COPY } from '#lib/i18n';
+  import type { Catalog, Locale, SheetSelection } from '#lib/types';
 
   let {
     open,
