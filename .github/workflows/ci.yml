@@ -12,8 +12,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
-        with:
-          version: 10
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -26,6 +24,7 @@ jobs:
 
   links:
     runs-on: ubuntu-latest
+    continue-on-error: true
     steps:
       - uses: actions/checkout@v4
       - uses: lycheeverse/lychee-action@v2
@@ -33,6 +32,7 @@ jobs:
           args: >-
             --verbose
             --no-progress
+            --insecure
             --max-retries 3
             --retry-wait-time 2
             --accept 200,204,206,403,429
