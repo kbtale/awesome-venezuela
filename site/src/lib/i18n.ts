@@ -131,16 +131,16 @@ export const COPY: Record<Locale, CopyBundle> = {
       archiveWord: 'ARCHIVE'
     },
     fields: {
-      kicker: 'Disciplines · 07',
+      kicker: 'Disciplines',
       title: 'By field.'
     },
     creators: {
-      kicker: 'Creators · 04',
+      kicker: 'Creators',
       line1: 'Voices of',
       line2: 'the ecosystem.'
     },
     archive: {
-      kicker: 'Archive · 04',
+      kicker: 'Archive',
       title: 'Historic roots.',
       subtitle: 'Archived, inactive, or legacy projects from the Venezuelan open-source community.'
     },
@@ -229,16 +229,16 @@ export const COPY: Record<Locale, CopyBundle> = {
       archiveWord: 'ARCHIVO'
     },
     fields: {
-      kicker: 'Disciplinas · 07',
+      kicker: 'Disciplinas',
       title: 'Por área.'
     },
     creators: {
-      kicker: 'Creadores · 04',
+      kicker: 'Creadores',
       line1: 'Voces del',
       line2: 'ecosistema.'
     },
     archive: {
-      kicker: 'Archivo · 04',
+      kicker: 'Archivo',
       title: 'Raíces históricas.',
       subtitle: 'Proyectos archivados, inactivos o históricos de la comunidad open source venezolana.'
     },

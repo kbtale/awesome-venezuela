@@ -373,7 +373,8 @@ function paintFieldsHeader(
   ctx: CanvasRenderingContext2D,
   w: number,
   h: number,
-  locale: Locale
+  locale: Locale,
+  categoryCount: number
 ): void {
   const copy = COPY[locale];
   ctx.fillStyle = PALETTE.gold;
@@ -381,7 +382,12 @@ function paintFieldsHeader(
 
   ctx.fillStyle = PALETTE.obsidian;
   ctx.font = '700 13px "Space Mono", monospace';
-  drawLeft(ctx, copy.fields.kicker.toUpperCase(), PAD, PAD + 14);
+  drawLeft(
+    ctx,
+    `${copy.fields.kicker.toUpperCase()} · ${String(categoryCount).padStart(2, '0')}`,
+    PAD,
+    PAD + 14
+  );
 
   const titleSize = fitFont(
     ctx,
@@ -580,7 +586,8 @@ function paintCreatorsHeader(
   ctx: CanvasRenderingContext2D,
   w: number,
   h: number,
-  locale: Locale
+  locale: Locale,
+  creatorCount: number
 ): void {
   const copy = COPY[locale];
   ctx.fillStyle = PALETTE.blue;
@@ -588,7 +595,12 @@ function paintCreatorsHeader(
 
   ctx.fillStyle = PALETTE.gold;
   ctx.font = '700 13px "Space Mono", monospace';
-  drawLeft(ctx, copy.creators.kicker.toUpperCase(), PAD, PAD + 14);
+  drawLeft(
+    ctx,
+    `${copy.creators.kicker.toUpperCase()} · ${String(creatorCount).padStart(2, '0')}`,
+    PAD,
+    PAD + 14
+  );
 
   ctx.fillStyle = PALETTE.ivory;
   ctx.font = '600 44px "Space Grotesk", sans-serif';
@@ -616,7 +628,7 @@ function paintCreatorCard(
 
   ctx.fillStyle = isIvory ? PALETTE.red : PALETTE.gold;
   ctx.font = '700 12px "Space Mono", monospace';
-  drawLeft(ctx, `YOUTUBE · 0${idx + 1}`, PAD, PAD + 14);
+  drawLeft(ctx, `YOUTUBE · ${String(idx + 1).padStart(2, '0')}`, PAD, PAD + 14);
 
   const nameSize = fitFont(
     ctx,
@@ -654,7 +666,12 @@ function paintArchive(
 
   ctx.fillStyle = PALETTE.gold;
   ctx.font = '700 13px "Space Mono", monospace';
-  drawLeft(ctx, copy.archive.kicker.toUpperCase(), PAD, PAD + 14);
+  drawLeft(
+    ctx,
+    `${copy.archive.kicker.toUpperCase()} · ${String(legacy.length).padStart(2, '0')}`,
+    PAD,
+    PAD + 14
+  );
 
   ctx.fillStyle = PALETTE.ivory;
   ctx.font = '700 40px "Space Grotesk", sans-serif';
@@ -842,7 +859,7 @@ export function createTileTextures(
         paintMadeInVenezuela(ctx, tile.w, tile.h, locale);
         break;
       case 'fields-header':
-        paintFieldsHeader(ctx, tile.w, tile.h, locale);
+        paintFieldsHeader(ctx, tile.w, tile.h, locale, catalog.categories.length);
         break;
       case 'category':
         paintCategoryCard(ctx, tile, locale, catalog);
@@ -854,7 +871,7 @@ export function createTileTextures(
         paintCaptionStrip(ctx, tile, hoverState);
         break;
       case 'creators-header':
-        paintCreatorsHeader(ctx, tile.w, tile.h, locale);
+        paintCreatorsHeader(ctx, tile.w, tile.h, locale, catalog.creators.length);
         break;
       case 'creator':
         paintCreatorCard(ctx, tile, locale, hoverState);

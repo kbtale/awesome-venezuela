@@ -156,7 +156,7 @@
       {:else if selection.kind === 'creator'}
         {@const creator = selection.creator}
         <p class="sheet__kicker">
-          {copy.sheet.creatorLabel.toUpperCase()} 0{selection.index + 1} / 0{catalog.creators.length} · YOUTUBE
+          {copy.sheet.creatorLabel.toUpperCase()} {String(selection.index + 1).padStart(2, '0')} / {String(catalog.creators.length).padStart(2, '0')} · YOUTUBE
         </p>
         <DialogTitle class="sheet__title">{creator.name}</DialogTitle>
         <DialogDescription class="sheet__desc">{creator.description[locale]}</DialogDescription>
@@ -176,7 +176,9 @@
           </button>
         </div>
       {:else if selection.kind === 'archive'}
-        <p class="sheet__kicker">{copy.archive.kicker.toUpperCase()}</p>
+        <p class="sheet__kicker">
+          {copy.archive.kicker.toUpperCase()} · {String(selection.legacy.length).padStart(2, '0')}
+        </p>
         <DialogTitle class="sheet__title">{copy.archive.title}</DialogTitle>
         <DialogDescription class="sheet__desc">{copy.archive.subtitle}</DialogDescription>
         <div class="archive-list">
