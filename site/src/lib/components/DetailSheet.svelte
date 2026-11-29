@@ -234,6 +234,13 @@
     inset: 0;
     z-index: 40;
     background: rgb(13 14 18 / 0.58);
+    opacity: 1;
+    transition: opacity 420ms cubic-bezier(0.2, 0.8, 0.1, 1);
+  }
+
+  :global(.sheet-backdrop[data-starting-style]),
+  :global(.sheet-backdrop[data-ending-style]) {
+    opacity: 0;
   }
 
   :global(.sheet) {
@@ -249,6 +256,18 @@
     padding: 24px;
     overflow-y: auto;
     box-shadow: 0 24px 64px rgb(0 0 0 / 0.45);
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+    transition:
+      transform 560ms cubic-bezier(0.2, 0.8, 0.1, 1),
+      opacity 360ms ease;
+    will-change: transform, opacity;
+  }
+
+  :global(.sheet[data-starting-style]),
+  :global(.sheet[data-ending-style]) {
+    transform: translate3d(calc(100% + 24px), 0, 0);
+    opacity: 0;
   }
 
   :global(.sheet--wide) {
@@ -512,6 +531,19 @@
       bottom: 8px;
       width: auto;
       max-height: 86svh;
+    }
+
+    :global(.sheet[data-starting-style]),
+    :global(.sheet[data-ending-style]) {
+      transform: translate3d(0, calc(100% + 16px), 0);
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :global(.sheet-backdrop),
+    :global(.sheet) {
+      transition: none;
     }
   }
 </style>

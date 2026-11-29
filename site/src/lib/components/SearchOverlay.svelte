@@ -242,13 +242,21 @@
     z-index: 60;
     background: rgb(13 14 18 / 0.72);
     backdrop-filter: blur(6px);
+    opacity: 1;
+    transition: opacity 260ms ease;
+  }
+
+  :global(.search-backdrop[data-starting-style]),
+  :global(.search-backdrop[data-ending-style]) {
+    opacity: 0;
   }
 
   :global(.search-modal) {
     position: fixed;
     top: 50%;
     left: 50%;
-    transform: translate(-50%, -50%);
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
     z-index: 70;
     width: min(720px, calc(100% - 24px));
     max-height: min(82svh, 760px);
@@ -260,6 +268,22 @@
     border-radius: 16px;
     padding: 20px;
     box-shadow: 0 28px 80px rgb(0 0 0 / 0.6);
+    transition:
+      transform 280ms cubic-bezier(0.2, 0.8, 0.1, 1),
+      opacity 220ms ease;
+  }
+
+  :global(.search-modal[data-starting-style]),
+  :global(.search-modal[data-ending-style]) {
+    transform: translate(-50%, -48%) scale(0.97);
+    opacity: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :global(.search-backdrop),
+    :global(.search-modal) {
+      transition: none;
+    }
   }
 
   .search-modal__head {

@@ -74,16 +74,56 @@ export interface PackedWorld {
   projectTiles: WorldTile[];
 }
 
-const FEATURED_SLUGS = new Set([
-  'microcoreos',
+const SPOTLIGHT_ORDER = [
   'mostro',
-  'lnp2pbot',
-  'appjail',
   'boomingmusic',
-  'chitty-bcv-api',
+  'lnp2pbot',
+  'tatsu',
+  'appjail',
+  'nodepp',
+  'anylinux-appimages',
+  'venezuela-juega',
   'usaprais',
-  'venezuela-juega'
-]);
+  'microcoreos',
+  'chitty-bcv-api',
+  'remix-auth-auth0',
+  'user-auditable-for-laravel',
+  'rif-php',
+  'osint-d2',
+  'latinchain-platform'
+];
+
+const FEATURED_SLUGS = new Set(SPOTLIGHT_ORDER.slice(0, 8));
+
+function rankProjects(projects: CatalogProject[]): Array<{
+  project: CatalogProject;
+  index: number;
+  wide: boolean;
+}> {
+  const hasStars = projects.some((item) => typeof item.github?.stars === 'number');
+  const ranked = projects.map((project, index) => ({
+    project,
+    index,
+    spotlightRank: SPOTLIGHT_ORDER.indexOf(project.slug),
+    stars: project.github?.stars ?? -1
+  }));
+
+  ranked.sort((a, b) => {
+    if (hasStars && a.stars !== b.stars) {
+      return b.stars - a.stars;
+    }
+    const aRank = a.spotlightRank === -1 ? 999 : a.spotlightRank;
+    const bRank = b.spotlightRank === -1 ? 999 : b.spotlightRank;
+    if (aRank !== bRank) return aRank - bRank;
+    return a.index - b.index;
+  });
+
+  return ranked.map((entry, rankIndex) => ({
+    project: entry.project,
+    index: entry.index,
+    wide: hasStars ? rankIndex < 8 : FEATURED_SLUGS.has(entry.project.slug)
+  }));
+}
 
 const COL_PITCH = FIELD_CONFIG.colWidth + FIELD_CONFIG.gap;
 const TWO_COL_WIDTH = FIELD_CONFIG.colWidth * 2 + FIELD_CONFIG.gap;
@@ -227,17 +267,19 @@ export function packWorld(catalog: Catalog): PackedWorld {
     })
   );
 
-  const orderedProjects = catalog.projects.map((project, index) => ({
-    project,
-    index,
-    wide: FEATURED_SLUGS.has(project.slug)
-  }));
+  const orderedProjects = rankProjects(catalog.projects);
 
   const placedSlugs = new Set<string>();
-  const pinned1 = orderedProjects.find((entry) => entry.wide);
-  if (pinned1) {
-    placeProject(pinned1.project, pinned1.index, 3, true);
-    placedSlugs.add(pinned1.project.slug);
+  const pinnedBelowHero = orderedProjects[0];
+  if (pinnedBelowHero) {
+    placeProject(pinnedBelowHero.project, pinnedBelowHero.index, 0, true);
+    placedSlugs.add(pinnedBelowHero.project.slug);
+  }
+
+  const pinnedRightOfHero = orderedProjects[1];
+  if (pinnedRightOfHero) {
+    placeProject(pinnedRightOfHero.project, pinnedRightOfHero.index, 3, true);
+    placedSlugs.add(pinnedRightOfHero.project.slug);
   }
 
   const clockPos = placeSingle(5, 230);
@@ -253,20 +295,16 @@ export function packWorld(catalog: Catalog): PackedWorld {
     })
   );
 
-  const pinned2 = orderedProjects.find(
-    (entry) => !placedSlugs.has(entry.project.slug) && !entry.wide
-  );
-  if (pinned2) {
-    placeProject(pinned2.project, pinned2.index, 6, false);
-    placedSlugs.add(pinned2.project.slug);
+  const pinnedLeftWrap = orderedProjects[2];
+  if (pinnedLeftWrap) {
+    placeProject(pinnedLeftWrap.project, pinnedLeftWrap.index, 6, false);
+    placedSlugs.add(pinnedLeftWrap.project.slug);
   }
 
-  const pinned3 = orderedProjects.find(
-    (entry) => !placedSlugs.has(entry.project.slug) && entry.wide
-  );
-  if (pinned3) {
-    placeProject(pinned3.project, pinned3.index, 0, true);
-    placedSlugs.add(pinned3.project.slug);
+  const pinnedBelowOverview = orderedProjects[3];
+  if (pinnedBelowOverview) {
+    placeProject(pinnedBelowOverview.project, pinnedBelowOverview.index, 2, false);
+    placedSlugs.add(pinnedBelowOverview.project.slug);
   }
 
   const fieldsCol = findShortestCol(heights);
