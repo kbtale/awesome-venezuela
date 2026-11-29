@@ -1,14 +1,17 @@
 # Awesome Venezuela 🇻🇪
 
 <p align="center">
-  <img src="BANNER_AV.png" alt="Awesome Venezuela" width="400">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="BANNER_AV_DARK.svg">
+    <img src="BANNER_AV.png" alt="Awesome Venezuela" width="400">
+  </picture>
 </p>
 
 <p align="center">
   <a href="https://awesome.re">
     <img src="https://awesome.re/badge.svg" alt="Awesome">
   </a>
-  <a href="http://creativecommons.org/publicdomain/zero/1.0/">
+  <a href="https://creativecommons.org/publicdomain/zero/1.0/">
     <img src="https://img.shields.io/badge/License-CC0_1.0-lightgrey.svg" alt="License: CC0-1.0">
   </a>
 </p>
@@ -82,7 +85,7 @@ Estas AppImages están diseñadas para correr en prácticamente cualquier distro
 ### [AppJail](https://github.com/DtxdF/AppJail)
 **Creador:** [DtxdF](https://github.com/DtxdF)
 
-Framework para manejar jails de FreeBSD como los containers modernos. Sirve para automatiza tareas complejas de networking y deployment a través de un setup modular que no interfiere con la configuración central del host.
+Framework para manejar jails de FreeBSD como los containers modernos. Sirve para automatizar tareas complejas de networking y deployment a través de un setup modular que no interfiere con la configuración central del host.
 
 ### [TatSu](https://github.com/neogeny/TatSu)
 **Creador:** [apalala](https://github.com/apalala)
@@ -123,7 +126,7 @@ Tool de OSINT que reúne información pública basada en usernames y emails. Uti
 ## Repositorios y Recursos Sugeridos
 
 ### [Venezuela Juega](https://github.com/aesthezel/venezuela-juega)
-**Web:** [venezuelajuega.com](https://venezuelajuega.com) | **Creador:** [aesthezel](https://github.com/aesthezel/)
+**Web:** [venezuelajuega.com](https://venezuelajuega.com) | **Creador:** [aesthezel](https://github.com/aesthezel)
 
 Archivo histórico y open-source que documenta la industria nacional de videojuegos desde 1983 hasta hoy. Es un proyecto sin fines de lucro basado en cinco años de investigación y publicado bajo una filosofía de dominio público.
 

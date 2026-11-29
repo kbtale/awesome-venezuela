@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 580" role="img" aria-label="Awesome Venezuela">
+  <defs>
+    <clipPath id="glasses">
+      <path d="M 10 10 H 790 V 145 C 790 250 715 305 612 305 C 505 305 432 248 432 145 V 68 H 368 V 145 C 368 248 295 305 188 305 C 85 305 10 250 10 145 Z"/>
+    </clipPath>
+    <polygon id="star" points="0,-13 3.4,-4.2 12.8,-4.2 5.2,1.6 8.1,10.6 0,5.2 -8.1,10.6 -5.2,1.6 -12.8,-4.2 -3.4,-4.2" fill="#EFECE4"/>
+  </defs>
+  <g clip-path="url(#glasses)">
+    <rect x="0" y="0" width="800" height="106" fill="#F4C430"/>
+    <rect x="0" y="106" width="800" height="106" fill="#0F47AF"/>
+    <rect x="0" y="212" width="800" height="106" fill="#BE122A"/>
+    <g>
+      <use href="#star" transform="translate(104,193)"/>
+      <use href="#star" transform="translate(122,163)"/>
+      <use href="#star" transform="translate(148,141)"/>
+      <use href="#star" transform="translate(182,130)"/>
+      <use href="#star" transform="translate(216,134)"/>
+      <use href="#star" transform="translate(246,151)"/>
+      <use href="#star" transform="translate(267,178)"/>
+      <use href="#star" transform="translate(279,205) scale(0.85)"/>
+    </g>
+    <g>
+      <use href="#star" transform="translate(526,193)"/>
+      <use href="#star" transform="translate(544,163)"/>
+      <use href="#star" transform="translate(570,141)"/>
+      <use href="#star" transform="translate(604,130)"/>
+      <use href="#star" transform="translate(638,134)"/>
+      <use href="#star" transform="translate(668,151)"/>
+      <use href="#star" transform="translate(689,178)"/>
+      <use href="#star" transform="translate(701,205) scale(0.85)"/>
+    </g>
+  </g>
+  <text x="400" y="438" text-anchor="middle" fill="#EFECE4" font-family="'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="132" font-weight="700" letter-spacing="-4">awesome</text>
+  <text x="400" y="544" text-anchor="middle" fill="#EFECE4" font-family="'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="118" font-weight="700" letter-spacing="-3">venezuela</text>
+</svg>

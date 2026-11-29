@@ -1,14 +1,17 @@
 # Awesome Venezuela 🇻🇪
 
 <p align="center">
-  <img src="BANNER_AV.png" alt="Awesome Venezuela" width="400">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="BANNER_AV_DARK.svg">
+    <img src="BANNER_AV.png" alt="Awesome Venezuela" width="400">
+  </picture>
 </p>
 
 <p align="center">
   <a href="https://awesome.re">
     <img src="https://awesome.re/badge.svg" alt="Awesome">
   </a>
-  <a href="http://creativecommons.org/publicdomain/zero/1.0/">
+  <a href="https://creativecommons.org/publicdomain/zero/1.0/">
     <img src="https://img.shields.io/badge/License-CC0_1.0-lightgrey.svg" alt="License: CC0-1.0">
   </a>
 </p>
@@ -123,7 +126,7 @@ Sweep through usernames and emails across dozens of sources with this intelligen
 ## Suggested Repositories & Resources
 
 ### [Venezuela Juega](https://github.com/aesthezel/venezuela-juega)
-**Website:** [venezuelajuega.com](https://venezuelajuega.com) | **Creator:** [aesthezel](https://github.com/aesthezel/)
+**Website:** [venezuelajuega.com](https://venezuelajuega.com) | **Creator:** [aesthezel](https://github.com/aesthezel)
 
 An open-source historical archive documenting the Venezuelan video game industry from 1983 to the present. Built on five years of deep research, the project is nonprofit and released under a public domain philosophy.
 
