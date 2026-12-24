@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T22:20:39.111Z",
+  "generatedAt": "2026-12-24T23:21:55.369Z",
   "categories": [
     {
       "id": "systems-runtimes",
@@ -278,12 +278,12 @@
     {
       "slug": "rif-php",
       "name": "RIF-PHP",
-      "url": "https://github.com/3rn3st0/rif-php",
+      "url": "https://github.com/ernestochapon/rif-php",
       "categoryId": "web-libraries",
       "authors": [
         {
-          "name": "3rn3st0",
-          "url": "https://github.com/3rn3st0"
+          "name": "ernestochapon",
+          "url": "https://github.com/ernestochapon"
         }
       ],
       "description": {
@@ -294,12 +294,12 @@
     {
       "slug": "user-auditable-for-laravel",
       "name": "User Auditable for Laravel",
-      "url": "https://github.com/3rn3st0/user-auditable-for-laravel",
+      "url": "https://github.com/ernestochapon/user-auditable-for-laravel",
       "categoryId": "web-libraries",
       "authors": [
         {
-          "name": "3rn3st0",
-          "url": "https://github.com/3rn3st0"
+          "name": "ernestochapon",
+          "url": "https://github.com/ernestochapon"
         }
       ],
       "description": {
