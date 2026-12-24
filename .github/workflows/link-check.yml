@@ -1,0 +1,122 @@
+name: Weekly Link Check
+
+on:
+  schedule:
+    - cron: '0 9 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: weekly-link-check
+  cancel-in-progress: true
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - id: lychee
+        uses: lycheeverse/lychee-action@v2
+        continue-on-error: true
+        with:
+          args: >-
+            --verbose
+            --no-progress
+            --insecure
+            --max-retries 3
+            --retry-wait-time 2
+            --accept 200,204,206,403,429
+            README.md README.es.md
+          fail: true
+          format: markdown
+          output: lychee/out.md
+          jobSummary: true
+      - name: Sync broken links issue
+        if: always()
+        uses: actions/github-script@v7
+        env:
+          LYCHEE_OUTCOME: ${{ steps.lychee.outcome }}
+        with:
+          script: |
+            const fs = require('node:fs');
+            const title = 'Broken links detected in README';
+            const label = 'broken-links';
+            const outcome = process.env.LYCHEE_OUTCOME;
+            const runUrl = `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
+            const reportPath = 'lychee/out.md';
+            const report = fs.existsSync(reportPath)
+              ? fs.readFileSync(reportPath, 'utf8')
+              : 'Link checker report file was not generated.';
+            const { data: openIssues } = await github.rest.issues.listForRepo({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              state: 'open',
+              per_page: 100
+            });
+            const existing = openIssues.find((issue) => !issue.pull_request && issue.title === title);
+            if (outcome === 'failure') {
+              try {
+                await github.rest.issues.createLabel({
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  name: label,
+                  color: 'BE122A',
+                  description: 'Automated report of broken README links'
+                });
+              } catch (err) {
+                if (err.status !== 422) {
+                  throw err;
+                }
+              }
+              const timestamp = new Date().toISOString();
+              const body = [
+                `Automated link check detected broken URLs in \`README.md\` or \`README.es.md\`.`,
+                '',
+                `Workflow run: ${runUrl}`,
+                `Checked at: ${timestamp}`,
+                '',
+                report
+              ].join('\n');
+              if (existing) {
+                await github.rest.issues.update({
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  issue_number: existing.number,
+                  body
+                });
+                await github.rest.issues.createComment({
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  issue_number: existing.number,
+                  body: `Broken links are still present as of ${timestamp}. Updated the report above from ${runUrl}.`
+                });
+              } else {
+                await github.rest.issues.create({
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  title,
+                  body,
+                  labels: [label]
+                });
+              }
+            } else if (outcome === 'success' && existing) {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: existing.number,
+                body: `All README links passed in the latest check (${runUrl}). Closing this issue.`
+              });
+              await github.rest.issues.update({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: existing.number,
+                state: 'closed',
+                state_reason: 'completed'
+              });
+            }
+      - name: Fail job when broken links remain
+        if: steps.lychee.outcome == 'failure'
+        run: exit 1
